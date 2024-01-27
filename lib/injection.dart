@@ -36,6 +36,10 @@ import 'package:ditonton/presentation/bloc/tv_show/list/top_rated_tv_shows_bloc.
 import 'package:ditonton/presentation/bloc/tv_show/recommendations/tv_show_recommendations_list_bloc.dart';
 import 'package:ditonton/presentation/bloc/tv_show/search/search_tv_show_bloc.dart';
 import 'package:ditonton/presentation/bloc/tv_show/watchlist_status/watchlist_tv_show_status_cubit.dart';
+import 'package:ditonton/presentation/getx/movie/detail/movie_detail_controller.dart';
+import 'package:ditonton/presentation/getx/movie/recommendation/movies_recommendation_controller.dart';
+import 'package:ditonton/presentation/getx/movie/watchlist_status/watchlist_movie_status_controller.dart';
+import 'package:get/get.dart';
 import 'package:get_it/get_it.dart';
 import 'package:http/http.dart' as http;
 
@@ -184,4 +188,13 @@ void init() {
 
   // external
   locator.registerLazySingleton(() => http.Client());
+
+  //Get X
+  Get.lazyPut(() => MovieDetailController(getMovieDetail:locator<GetMovieDetail>()));
+  Get.lazyPut(() => MoviesRecommendationController(getMovieRecommendations:locator<GetMovieRecommendations>()));
+  Get.lazyPut(() => WatchlistStatusMovieController(
+      getWatchListStatus:locator<GetWatchListStatus>(),
+    saveWatchlist:locator<SaveWatchlist>(),
+    removeWatchlist:locator<RemoveWatchlist>()
+  ));
 }

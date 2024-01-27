@@ -16,6 +16,8 @@ import 'package:ditonton/presentation/bloc/tv_show/list/top_rated_tv_shows_bloc.
 import 'package:ditonton/presentation/bloc/tv_show/recommendations/tv_show_recommendations_list_bloc.dart';
 import 'package:ditonton/presentation/bloc/tv_show/search/search_tv_show_bloc.dart';
 import 'package:ditonton/presentation/bloc/tv_show/watchlist_status/watchlist_tv_show_status_cubit.dart';
+import 'package:ditonton/presentation/getx/movie/detail/movie_detail_controller.dart';
+import 'package:ditonton/presentation/getx/movie/recommendation/movies_recommendation_controller.dart';
 import 'package:ditonton/presentation/pages/about_page.dart';
 import 'package:ditonton/presentation/pages/home_movie_page.dart';
 import 'package:ditonton/presentation/pages/home_tv_show_page.dart';
@@ -33,6 +35,7 @@ import 'package:ditonton/presentation/pages/watchlist_tv_shows_page.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:get/get.dart';
 import 'package:provider/provider.dart';
 
 import 'presentation/bloc/tv_show/watchlist/watchlist_tv_shows_bloc.dart';
@@ -92,8 +95,14 @@ class MyApp extends StatelessWidget {
         BlocProvider(
           create: (_) => di.locator<TvShowDetailBloc>(),
         ),
+        Provider<MovieDetailController>(
+          create: (_) => di.locator<MovieDetailController>(),
+        ),
+        Provider<MoviesRecommendationController>(
+          create: (_) => di.locator<MoviesRecommendationController>(),
+        ),
       ],
-      child: MaterialApp(
+      child: GetMaterialApp(
         title: 'Flutter Demo',
         theme: ThemeData.dark().copyWith(
           colorScheme: kColorScheme,
